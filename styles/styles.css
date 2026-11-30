@@ -133,6 +133,7 @@ html {
                         align-items: center;
                         justify-content: center;
                         height: 100%;
+                        text-decoration: none;
                     }
 
                     .mono {
@@ -164,7 +165,6 @@ html {
     }
 
     font-family: 'Figtree', sans-serif;
-    overscroll-behavior: none;
     font-synthesis: none; /* only one font weight is loaded — don't let the browser fake bold/italic */
 
     body {
