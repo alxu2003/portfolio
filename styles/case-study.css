@@ -198,6 +198,23 @@
         grid-column: 8 / span 3;
       }
     }
+
+    /* Small widths: stack the cards full width; cap the phone frame so it doesn't balloon */
+    @media (width < 900px) {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      width: 100%;
+
+      .card.desktop,
+      .card.mobile {
+        grid-column: 1;
+        width: 100%;
+      }
+      .card.mobile .video-card-frame {
+        width: 50%;
+        align-self: center;
+      }
+    }
   }
 
   &.research {
@@ -338,14 +355,17 @@
       background-color: var(--black);
 
       &.desktop {
-        border-radius: 22px;
+        border-radius: clamp(16px, 13.66px + 1.69vw, 28px);        
         /* 16px bezel + 14px top / 22px bottom strips */
-        padding: 30px 16px 38px;
+        padding:
+          clamp(16px, 11.07px + 1.315vw, 30px)   /* top: 16 → 30 */
+          clamp(8px, 5.18px + 0.751vw, 16px)     /* sides: 8 → 16 */
+          clamp(20px, 13.66px + 1.69vw, 38px);   /* bottom: 20 → 38 */
       }
 
       &.mobile {
-        border-radius: 38px;
-        padding: 8px;
+        border-radius: clamp(20px, 13.66px + 1.69vw, 28px);        
+        padding: clamp(4px, 1.5vw, 8px);
       }
 
       /* Fill frame height, width follows the video's aspect ratio */
@@ -357,7 +377,7 @@
         width: 100%;
         background-color: var(--black);
         opacity: .8;
-        border-radius: 30px;
+        border-radius: clamp(12px, 5.66px + 1.69vw, 20px);
         transition: opacity 0.2s;
 
         &:hover {
@@ -380,6 +400,10 @@
         width: 72%;
         top: 4%;
         left: 16%;
+
+        .status-time {
+          color: var(--black);
+        }
 
         img {
           width: 42px;

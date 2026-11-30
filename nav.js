@@ -10,9 +10,9 @@
   var items = Array.prototype.slice.call(list.querySelectorAll('li'));
 
   function activeItem() {
-    // .is-active lives on the <a> inside the <li>, not the <li> itself.
+    // .is-active may be on the <li> itself or on the <a> inside it.
     return items.find(function (li) {
-      return li.querySelector('.is-active');
+      return li.classList.contains('is-active') || li.querySelector('.is-active');
     }) || items[0];
   }
 
@@ -22,9 +22,14 @@
     pill.style.opacity = '1';
   }
 
+  // Only follow hover on devices with a real hover (mouse/trackpad). On touch
+  // screens a tap triggers a "sticky" hover that never ends, which would leave
+  // the pill stuck on whatever link was last tapped.
+  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
   items.forEach(function (li) {
     li.addEventListener('mouseenter', function () {
-      movePillTo(li);
+      if (canHover.matches) movePillTo(li);
     });
   });
 
@@ -34,19 +39,33 @@
     movePillTo(activeItem());
   });
 
-  // Keep the pill aligned if a hovered link's position changes (e.g. resize),
-  // falling back to the active link if nothing is currently hovered.
-  // Coalesced to one measure+move per frame — resize fires far faster than that.
-  var resizeScheduled = false;
-  window.addEventListener('resize', function () {
-    if (resizeScheduled) return;
-    resizeScheduled = true;
+  function currentTarget() {
+    var hovered = canHover.matches && list.querySelector('li:hover');
+    return hovered || activeItem();
+  }
+
+  // Re-measure whenever the links' size changes: web font swapping in,
+  // viewport/orientation changes, the iOS address bar resizing, etc.
+  // Coalesced to one measure+move per frame.
+  var remeasureScheduled = false;
+  function scheduleRemeasure() {
+    if (remeasureScheduled) return;
+    remeasureScheduled = true;
     requestAnimationFrame(function () {
-      resizeScheduled = false;
-      var hovered = list.querySelector('li:hover');
-      movePillTo(hovered || activeItem());
+      remeasureScheduled = false;
+      movePillTo(currentTarget());
     });
-  });
+  }
+
+  if ('ResizeObserver' in window) {
+    var ro = new ResizeObserver(scheduleRemeasure);
+    ro.observe(list);
+    items.forEach(function (li) { ro.observe(li); });
+  }
+  window.addEventListener('resize', scheduleRemeasure);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(scheduleRemeasure);
+  }
 
   // Place the pill under the active link immediately, with no transition,
   // so it doesn't visibly glide in from the left edge on first paint.
