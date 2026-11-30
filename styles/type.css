@@ -1,9 +1,8 @@
 :root {
-    --type-base: 1rem;
-    --banner-size: calc(3*var(--type-base));
-    --mono-size: calc(0.625*var(--type-base));
-    --heading-size: calc(1.5*var(--type-base));
-    --body-reg-size: calc(1.25*var(--type-base));
-    --body-sm-size: var(--type-base);
-    --body-xsm-size: calc(0.75*var(--type-base));
+  --banner-size:   clamp(2rem, 1.648rem + 1.502vw, 3rem);         /* 32 → 48px */
+  --heading-size:  clamp(1.25rem, 1.162rem + 0.376vw, 1.5rem);    /* 20 → 24px */
+  --body-reg-size: clamp(1.0625rem, 0.997rem + 0.282vw, 1.25rem); /* 17 → 20px */
+  --body-sm-size:  clamp(0.9375rem, 0.916rem + 0.094vw, 1rem);    /* 15 → 16px */
+  --body-xsm-size: 0.75rem;  /* 12px, stays fixed */
+  --mono-size:     0.625rem; /* 10px, stays fixed */
 }
