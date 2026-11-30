@@ -20,8 +20,10 @@
       const vid = entry.target;
       if (entry.isIntersecting) {
         vid.play().catch(() => {});
+        vid.classList.add('hover');
       } else {
         vid.pause();
+        vid.classList.remove('hover');
       }
     });
   }, { threshold: 0.5 });
