@@ -9,7 +9,7 @@
   width: 100%;
   max-width: 1512px;
   /* margin-inline: auto; */
-  padding-top: calc(var(--navbar-height) + (var(--min-spacing-block) * 2));
+  padding-top: calc(var(--navbar-height) + (var(--min-spacing-block) * 2)) !important;
   padding-bottom: calc(var(--min-spacing-block) * 3);
 }
 
