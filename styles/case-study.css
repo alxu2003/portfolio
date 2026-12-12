@@ -370,7 +370,10 @@
 
       /* Fill frame height, width follows the video's aspect ratio */
       .video-card-screen {
-        /* Re-enable hover for play-on-hover.js (card + frame set none, which inherits) */
+        -webkit-touch-callout: none;          /* no iOS "Save Video" menu on long-press */
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
         pointer-events: auto;
         display: block;
         height: auto;
@@ -379,9 +382,11 @@
         opacity: .8;
         border-radius: clamp(12px, 5.66px + 1.69vw, 20px);
         transition: opacity 0.2s;
-
-        &:hover {
+        &.play {
           opacity: 1;
+        }
+        &:active {
+          opacity: .8;
         }
       }
 
