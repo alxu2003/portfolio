@@ -599,6 +599,11 @@
         grid-column: 1 / span 4;
       }
     }
+    @media (width < 900px) {
+      grid-template-columns: 1;
+      gap: calc(2 * var(--min-spacing-block));
+      width: 100%;
+    }
   }
 
   .comparison-card {
@@ -632,14 +637,14 @@
 
 .case-result {
   .case-result-grid {
-    grid-column: 3 / span 8;
+    grid-column: 3 / -1;
     display: grid;
     grid-template-columns: subgrid;
     gap: 8px;
     align-items: start;
 
     .result-card {
-      grid-column: span 2;
+      grid-column: span 3;
       align-items: flex-start;
       display: flex;
       flex-direction: column;
@@ -668,6 +673,16 @@
 
       .result-card {
         grid-column: span 3;
+      }
+    }
+
+    @media (width < 900px) {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      width: 100%;
+      
+      .result-card {
+        grid-column: 1;
       }
     }
   }
